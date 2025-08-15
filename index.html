@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vertical Systems — Full-stack AI systems for real-world outcomes</title>
+<meta name="description" content="Vertical Systems — AI Systems, Full-Stack AI Applications, AI Chatbots, Voice Assistants, Workflow Automations, AI Consulting." />
+<style>
+  :root{
+    --ink:#0a0b10;
+    --ink-2:#0f121a;
+    --text:#e8f0ff;
+    --muted:#9fb0c7;
+    --cyan:#00e5ff;
+    --mag:#ff2bd1;
+    --lime:#7eff9b;
+    --card:rgba(255,255,255,0.06);
+    --glass:rgba(255,255,255,0.08);
+    --border:rgba(255,255,255,0.12);
+    --radius:22px;
+    --shadow:0 10px 40px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.3);
+    --glow:0 0 24px rgba(0,229,255,.35), 0 0 40px rgba(255,43,209,.15);
+    --grad:conic-gradient(from 180deg at 50% 50%, var(--cyan), var(--mag), var(--cyan));
+    --grid-gap:20px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font:400 16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+    color:var(--text); background:
+      radial-gradient(1200px 1200px at 10% -20%, #132033 0%, transparent 60%),
+      radial-gradient(900px 900px at 110% 10%, #20122a 0%, transparent 60%), var(--ink);
+    overflow-x:hidden;
+  }
+
+  /* Layout */
+  .container{width:min(1200px, 92vw); margin:0 auto}
+  .grid{display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:var(--grid-gap)}
+  .card{
+    background:linear-gradient(180deg, var(--glass), rgba(255,255,255,0.04));
+    border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+    backdrop-filter:saturate(160%) blur(10px);
+  }
+  .neon-border{position:relative; overflow:hidden}
+  .neon-border:before{
+    content:""; position:absolute; inset:-2px; border-radius:calc(var(--radius) + 2px);
+    background:linear-gradient(135deg, rgba(0,229,255,.65), rgba(255,43,209,.45));
+    filter:blur(10px); opacity:.6; z-index:-1;
+  }
+
+  /* Header / Nav */
+  header{position:sticky; top:0; backdrop-filter:blur(12px) saturate(140%); z-index:20}
+  .nav{
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg, rgba(10,12,18,.8), rgba(10,12,18,.55));
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; height:64px}
+  .brand{display:flex; align-items:center; gap:12px; letter-spacing:.5px; font-weight:700}
+  .brand .logo-dot{width:14px; height:14px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--cyan), transparent 60%)}
+  nav a{
+    color:var(--muted); text-decoration:none; margin-left:20px; font-weight:500;
+  }
+  nav a:hover{color:var(--text)}
+  .cta{display:inline-flex; align-items:center; gap:.6rem; padding:.9rem 1.1rem; border-radius:999px;
+    border:1px solid var(--border); background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    box-shadow:var(--glow); color:var(--text); text-decoration:none; transform:translateZ(0);
+    cursor:pointer;
+  }
+  .cta:hover{box-shadow:0 0 16px rgba(0,229,255,.55), 0 0 26px rgba(255,43,209,.35)}
+  .cta.secondary{box-shadow:none; background:transparent}
+  .cta.secondary:hover{background:rgba(255,255,255,.04)}
+
+  /* Hero */
+  .hero{position:relative; padding:96px 0 72px}
+  .hero .headline{font-weight:800; line-height:1.05;
+    font-size:clamp(2rem, 3.4vw + 1rem, 4rem); letter-spacing:-.02em}
+  .hero .sub{color:var(--muted); max-width:60ch}
+  .actions{display:flex; gap:14px; flex-wrap:wrap; margin-top:22px}
+
+  /* Background canvas + light sweeps */
+  #bg{position:absolute; inset:0; z-index:-2}
+  .sweep{
+    position:absolute; inset:-20% -10% auto -10%; height:60%;
+    background:radial-gradient(60% 60% at 50% 0%, rgba(0,229,255,.25), transparent 70%);
+    filter:blur(40px); pointer-events:none; animation:flicker 7s ease-in-out infinite;
+  }
+  .sweep.mag{inset:auto -10% -20% -10%; height:60%; background:radial-gradient(60% 60% at 50% 100%, rgba(255,43,209,.18), transparent 70%)}
+  @keyframes flicker{
+    0%,100%{opacity:.65} 40%{opacity:.35} 60%{opacity:.5}
+  }
+
+  /* Sections */
+  .section{padding:84px 0}
+  .section h2{font-size:clamp(1.4rem, 2.1vw + 1rem, 2.4rem); margin:0 0 8px}
+  .section p.lead{color:var(--muted); margin:0 0 28px}
+
+  /* Services */
+  .service{padding:22px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+  .service:hover{transform:translateY(-6px); box-shadow:0 14px 40px rgba(0,229,255,.12), 0 10px 30px rgba(255,43,209,.10)}
+  .service .icon{
+    width:38px; height:38px; border-radius:10px; background:var(--grad);
+    box-shadow:inset 0 0 18px rgba(0,0,0,.35), 0 0 24px rgba(0,229,255,.25); margin-bottom:12px;
+  }
+  .service h3{margin:6px 0 6px; font-size:1.05rem}
+  .service p{color:var(--muted); margin:0}
+
+  /* Proof / Logos */
+  .proof{padding:56px 0 24px}
+  .logo-strip{
+    display:grid; grid-template-columns:repeat(7,minmax(120px,1fr)); gap:22px; align-items:center;
+    filter:grayscale(100%) brightness(.9); opacity:.85;
+  }
+  .logo-strip img{max-width:100%; max-height:42px; width:auto; height:auto; margin:auto; transition:filter .25s ease, opacity .25s}
+  .logo-strip img:hover{filter:none; opacity:1}
+  .metrics{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--grid-gap); margin-top:26px}
+  .metric{padding:18px 20px; text-align:center}
+  .metric .num{font-weight:800; font-size:clamp(1.6rem,1.4vw+1.2rem,2.2rem); background:linear-gradient(90deg,var(--cyan),var(--mag)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .metric .muted{color:var(--muted)}
+
+  /* About */
+  .about .pill{display:inline-flex; align-items:center; gap:8px; font-size:.85rem; color:var(--muted);
+    padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:rgba(255,255,255,.04); margin-bottom:14px}
+
+  /* CTA Banner */
+  .cta-banner{padding:40px 26px; text-align:center}
+  .cta-banner .cta{font-size:1rem}
+
+  /* Footer */
+  footer{padding:44px 0; border-top:1px solid var(--border); color:var(--muted); background:linear-gradient(0deg, rgba(255,255,255,.03), transparent)}
+  .foot{display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+
+  /* Reveal animations */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1; transform:none}
+
+  /* Booking modal */
+  #bookingModal {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: none; align-items: center; justify-content: center;
+    z-index: 1000;
+  }
+  #bookingModal.show { display:flex; }
+  #bookingModal .modal-content {
+    width: 90%; max-width: 900px; height: 90%;
+    background: #0a0b10; border-radius: 16px; overflow: hidden; position: relative;
+    transform: scale(.96); opacity: 0;
+    transition: transform .22s ease, opacity .22s ease;
+    border:1px solid var(--border);
+    box-shadow: var(--glow), var(--shadow);
+  }
+  #bookingModal.show .modal-content{
+    transform: scale(1); opacity: 1;
+  }
+  #bookingModal iframe {
+    border: 0; width: 100%; height: 100%;
+  }
+  #closeBooking {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(255,255,255,0.1); border: 1px solid var(--border); padding: 8px 14px;
+    border-radius: 8px; color: white; cursor: pointer; font-size: 1rem;
+  }
+  #closeBooking:hover{background:rgba(255,255,255,0.18)}
+
+  /* Responsive */
+  @media (max-width:900px){
+    .logo-strip{grid-template-columns:repeat(3,1fr); gap:18px}
+    .metrics{grid-template-columns:1fr}
+  }
+  @media (max-width:700px){
+    nav{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important; transition:none!important}
+  }
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<!-- ======================= NAVBAR ======================= -->
+<header class="nav">
+  <div class="container nav-inner">
+    <div class="brand">
+      <span class="logo-dot" aria-hidden="true"></span>
+      <span id="brandName">Vertical Systems</span>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#about">About</a>
+      <a class="cta" data-open-booking>Book a Strategy Call</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ======================= BOOKING MODAL ======================= -->
+<div id="bookingModal" role="dialog" aria-modal="true" aria-label="Book a strategy call">
+  <div class="modal-content">
+    <iframe src="https://cal.com/kanasani/discovery" title="Cal.com — Strategy Call"></iframe>
+    <button id="closeBooking" aria-label="Close booking">✕</button>
+  </div>
+</div>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero container">
+  <div class="sweep"></div><div class="sweep mag"></div>
+  <div class="grid">
+    <div class="neon-border card" style="grid-column:span 12; padding:34px 28px;">
+      <h1 class="headline reveal">Full-stack AI systems for real-world outcomes.</h1>
+      <p class="sub reveal">
+        We design, build, and deploy production-grade AI across your business: AI Systems, Full-Stack AI Applications, AI Chatbots, Voice Assistants,
+        Workflow Automations, and AI Consulting — engineered for measurable ROI.
+      </p>
+      <div class="actions reveal">
+        <a class="cta" data-open-booking>Book a Strategy Call</a>
+        <a href="#case-studies" class="cta secondary">See Case Studies</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SERVICES ======================= -->
+<section id="services" class="section container">
+  <h2 class="reveal">What we ship</h2>
+  <p class="lead reveal">Architected like software — not demos. Every engagement includes discovery, context engineering, security, deployment, and success metrics.</p>
+  <div class="grid">
+    <article class="service card reveal" style="grid-column:span 4;">
+      <div class="icon" aria-hidden="true"></div>
+      <h3>AI Systems</h3><p>Company-wide AI infrastructure, toolchains, governance, and evals to scale safely.</p>
+    </article>
+    <article class="service card reveal" style="grid-column:span 4;">
+      <div class="icon" aria-hidden="true"></div>
+      <h3>Full-Stack AI Apps</h3><p>From prototypes to production with auth, billing, observability, and CI/CD.</p>
+    </article>
+    <article class="service card reveal" style="grid-column:span 4;">
+      <div class="icon" aria-hidden="true"></div>
+      <h3>AI Chatbots</h3><p>Context-aware assistants for web/mobile/support that actually resolve tickets.</p>
+    </article>
+    <article class="service card reveal" style="grid-column:span 4;">
+      <div class="icon" aria-hidden="true"></div>
+      <h3>Voice Assistants</h3><p>Natural, low-latency voice experiences integrated with your data and workflows.</p>
+    </article>
+    <article class="service card reveal" style="grid-column:span 4;">
+      <div class="icon" aria-hidden="true"></div>
+      <h3>Workflow Automations</h3><p>Agentic pipelines with triggers, human-in-the-loop controls, and audits.</p>
+    </article>
+    <article class="service card reveal" style="grid-column:span 4;">
+      <div class="icon" aria-hidden="true"></div>
+      <h3>AI Consulting</h3><p>Audits, roadmaps, enablement — align AI investment with revenue outcomes.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= PROOF / CASE STUDIES ======================= -->
+<section id="case-studies" class="proof container">
+  <div class="card neon-border" style="padding:26px">
+    <h2 class="reveal">Trusted by teams building with AI</h2>
+    <div class="logo-strip reveal" aria-label="Partner and ecosystem logos">
+      <!-- Public, hotlinkable images -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/97/OpenAI_logo_2025.svg" alt="OpenAI logo" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft logo" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/NVIDIA_logo.svg" alt="NVIDIA logo" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM logo" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="Amazon Web Services logo" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Salesforce.com_logo.svg" alt="Salesforce logo" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_AI_logo.svg" alt="Google AI logo" loading="lazy" />
+    </div>
+    <div class="metrics">
+      <div class="metric card reveal"><div class="num">+38%</div><div class="muted">Avg. lead-to-close lift</div></div>
+      <div class="metric card reveal"><div class="num">-42%</div><div class="muted">Support resolution time</div></div>
+      <div class="metric card reveal"><div class="num">3.4×</div><div class="muted">Workflow throughput</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ABOUT ======================= -->
+<section id="about" class="about section container">
+  <span class="pill reveal">Enterprise-grade • Security-minded • Outcome-driven</span>
+  <div class="grid">
+    <div class="card reveal" style="grid-column:span 7; padding:24px;">
+      <h2>Why Vertical Systems?</h2>
+      <p class="lead">We combine context engineering, rock-solid software craft, and ruthless focus on business outcomes.</p>
+      <ul>
+        <li><strong>Context Engineering:</strong> systems that make AI behave like an expert in your domain.</li>
+        <li><strong>Production DNA:</strong> telemetry, evals, fallbacks, and cost controls from day one.</li>
+        <li><strong>Data & Integrations:</strong> CRM, EHR, ERP, and LOB systems — without breaking your core.</li>
+      </ul>
+    </div>
+    <div class="card neon-border reveal" style="grid-column:span 5; padding:24px;">
+      <h3 style="margin-top:0">What engagement looks like</h3>
+      <ol>
+        <li>Discovery & AI Audit</li>
+        <li>Solution Design & ROI Model</li>
+        <li>Pilot Build (2–6 weeks)</li>
+        <li>Scale-up & Enablement</li>
+      </ol>
+      <div class="cta-banner"><a class="cta" data-open-booking>Book a Strategy Call</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CONTACT ======================= -->
+<section id="contact" class="container section">
+  <div class="card neon-border reveal" style="padding:26px;">
+    <h2>Let’s build your AI advantage</h2>
+    <p class="lead">Tell us your biggest constraint — we’ll architect the smallest system that makes it vanish.</p>
+    <form onsubmit="event.preventDefault(); openBooking();">
+      <div class="grid">
+        <div style="grid-column:span 6; display:flex; flex-direction:column; gap:6px">
+          <label>Name
+            <input required placeholder="Your name" style="padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.04); color:var(--text)">
+          </label>
+        </div>
+        <div style="grid-column:span 6; display:flex; flex-direction:column; gap:6px">
+          <label>Email
+            <input required type="email" placeholder="you@company.com" style="padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.04); color:var(--text)">
+          </label>
+        </div>
+        <div style="grid-column:span 12; display:flex; flex-direction:column; gap:6px">
+          <label>What do you want to build?
+            <textarea rows="4" placeholder="A few lines about your goal…" style="padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.04); color:var(--text)"></textarea>
+          </label>
+        </div>
+      </div>
+      <div class="actions"><button class="cta" type="submit">Open Calendar</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer>
+  <div class="container foot">
+    <div>&copy; <span id="year"></span> <span id="brandNameFoot">Vertical Systems</span>. All rights reserved.</div>
+    <div style="font-size:.85rem">Logos are trademarks of their respective owners; used for identification only.</div>
+  </div>
+</footer>
+
+<script>
+  // ==== Brand swap ====
+  const AGENCY_NAME = "Vertical Systems";
+  document.getElementById("brandName").textContent = AGENCY_NAME;
+  document.getElementById("brandNameFoot").textContent = AGENCY_NAME;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ==== Reveal on scroll ====
+  const io = new IntersectionObserver((entries)=>entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ==== Neon particles canvas ====
+  const c = document.getElementById('bg'), ctx = c.getContext('2d', {alpha:true});
+  let W = c.width = innerWidth, H = c.height = innerHeight;
+  const pr = Math.min(devicePixelRatio || 1, 2);
+  c.width = W * pr; c.height = H * pr; ctx.scale(pr, pr);
+
+  let dots = Array.from({length: 68}, () => ({
+    x: Math.random()*W, y: Math.random()*H,
+    vx: (Math.random()-.5)*.25, vy: (Math.random()-.5)*.25,
+    r: 1 + Math.random()*1.6
+  }));
+
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    dots.forEach(d=>{
+      d.x += d.vx; d.y += d.vy;
+      if(d.x<0||d.x>W) d.vx*=-1;
+      if(d.y<0||d.y>H) d.vy*=-1;
+      const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, 60);
+      g.addColorStop(0,'rgba(0,229,255,.08)');
+      g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(d.x,d.y,60,0,Math.PI*2); ctx.fill();
+    });
+    for(let i=0;i<dots.length;i++){
+      for(let j=i+1;j<dots.length;j++){
+        const a=dots[i], b=dots[j];
+        const dx=a.x-b.x, dy=a.y-b.y, dist=Math.hypot(dx,dy);
+        if(dist<120){
+          const alpha=1-dist/120;
+          ctx.strokeStyle=`rgba(255,43,209,${alpha*.09})`;
+          ctx.lineWidth=1;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          ctx.strokeStyle=`rgba(0,229,255,${alpha*.08})`;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  addEventListener('resize', ()=>{
+    W = c.width = innerWidth; H = c.height = innerHeight;
+    c.width = W * pr; c.height = H * pr; ctx.scale(pr, pr);
+  });
+
+  // ==== Booking Modal Logic ====
+  const bookingModal = document.getElementById('bookingModal');
+  const closeBooking = document.getElementById('closeBooking');
+  function openBooking(){
+    bookingModal.classList.add('show');
+    // trap focus
+    closeBooking.focus();
+    document.body.style.overflow = 'hidden';
+  }
+  function closeBookingModal(){
+    bookingModal.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  // open triggers
+  document.querySelectorAll('[data-open-booking]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{ e.preventDefault(); openBooking(); });
+  });
+  // close triggers
+  closeBooking.addEventListener('click', closeBookingModal);
+  bookingModal.addEventListener('click', (e)=>{ if(e.target === bookingModal) closeBookingModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && bookingModal.classList.contains('show')) closeBookingModal(); });
+</script>
+</body>
+</html>
