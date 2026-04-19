@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "WebFetch(domain:roaring-zabaione-dab06b.netlify.app)"
+    ]
+  },
+  "sandbox": {
+    "network": {
+      "allowedDomains": [
+        "roaring-zabaione-dab06b.netlify.app"
+      ]
+    }
+  }
+}
